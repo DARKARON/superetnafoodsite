@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Limoni per Natale — Super Etna Food</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="Cassette di limoni per Natale, raccolti nel limoneto di Acireale e consegnati a Catania e provincia: 5 kg a 10 €, 10 kg a 17,50 €, 20 kg a 30 €. Si ordina su WhatsApp.">
+<meta property="og:title" content="Una cassetta di limoni sotto l'albero · Super Etna Food">
+<meta property="og:description" content="5 kg a 10 € · 10 kg a 17,50 € · 20 kg a 30 € · consegna a Catania e provincia. Ordina su WhatsApp.">
+<meta property="og:image" content="https://www.superetnafood.it/assets/natale-limoni-etna.jpg">
+<meta property="og:url" content="https://www.superetnafood.it/natale.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/ds-bundle.js"></script>
+<script src="sef-api.js"></script>
+<script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var KEY = 'sef-consenso-analytics';
+  function loadAnalytics() {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLG2FVLNDM';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-VLG2FVLNDM', { anonymize_ip: true });
+  }
+  function hide(b) { b.style.display = 'none'; }
+  function init() {
+    var b = document.getElementById('privacy-banner');
+    if (!b) return;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'si') { hide(b); loadAnalytics(); return; }
+    if (saved === 'no') { hide(b); return; }
+    b.style.display = 'block';
+    var ok = document.getElementById('privacy-accetta');
+    var no = document.getElementById('privacy-rifiuta');
+    if (ok) ok.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, 'si'); } catch (e) {}
+      hide(b); loadAnalytics();
+    });
+    if (no) no.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, 'no'); } catch (e) {}
+      hide(b);
+    });
+  }
+  var t = setInterval(function () { if (document.getElementById('privacy-banner')) { clearInterval(t); init(); } }, 200);
+  setTimeout(function () { clearInterval(t); }, 8000);
+})();
+</script>
+
+<link rel="stylesheet" href="fonts/caratteri.css">
+<style>
+  :root { --font-heading: 'Young Serif', Georgia, serif; --font-body: 'Instrument Sans', system-ui, sans-serif; font-synthesis-weight: none; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font-body); font-size: 17px; text-wrap: pretty; overflow-x: hidden; }
+  h1, h2, h3, blockquote, th, .nav-brand { font-family: var(--font-heading); }
+  .nav, .btn, .table td, .tag { font-family: var(--font-body); }
+  a { color: #0A5806; }
+  a:hover { color: #0D6E08; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid #E8A838; outline-offset: 2px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "kicker photo" "text photo"; align-items: center; column-gap: clamp(24px, 4vw, 48px); }
+  .hero-kicker { grid-area: kicker; align-self: end; }
+  .hero-text { grid-area: text; }
+  .hero-photo { grid-area: photo; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: "kicker" "photo" "text"; row-gap: 20px; }
+    .hero-kicker { align-self: auto; }
+  }
+
+  image-slot, image-slot * { touch-action: pan-y !important; }
+  @media (pointer: coarse) { image-slot { pointer-events: none !important; } }
+  .nav-toggle { display: none; }
+  .nav-burger { display: none; }
+  .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: clamp(5px, 0.8vw, 10px); flex: 1 1 auto; min-width: 0; }
+  .nav-links > a.nav-plate:first-child { margin-left: auto; }
+  .nav-links > a.nav-plate[href^="zafferano"] { padding-left: clamp(6px, 1.05vw, 17px); padding-right: clamp(6px, 1.05vw, 17px); }
+  .nav-links > a.nav-plate[href^="limoni"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
+  .nav-links > a.nav-plate[href^="chi-siamo"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
+  .nav-links > a.btn { margin-left: auto; flex: 0 1 auto; height: 76px; padding-left: clamp(14px, 1.8vw, 28px); padding-right: clamp(14px, 1.8vw, 28px); white-space: nowrap; box-sizing: border-box; align-items: center; }
+  .nav { padding-left: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; padding-right: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; }
+  @media (max-width: 1180px) {
+    .nav { padding: 10px clamp(16px, 5vw, 72px) !important; align-items: center; }
+    .nav-brand img { height: 46px !important; }
+    .nav-burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 10px; box-sizing: border-box; cursor: pointer; border-radius: 10px; background: color-mix(in srgb, #3A1B08 16%, transparent); }
+    .nav-burger span { display: block; height: 2px; background: #3A1B08; border-radius: 2px; }
+    .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 0 8px; flex: 0 0 auto; }
+    .nav-toggle:checked ~ .nav-links { display: flex; }
+    .nav-links > a { padding: 12px 0; min-height: 44px; display: flex; align-items: center; font-size: 21px !important; }
+    .nav-links > a.btn { margin: 10px 0 0 0 !important; width: 100%; min-height: 50px; justify-content: center; box-sizing: border-box; }
+  }
+  a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 76px; min-width: 0; flex: 0 1 auto; padding: 0 clamp(10px, 1.6vw, 26px); box-sizing: border-box; border-radius: 5px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: cover; background-position: center; border: none; box-shadow: none; -webkit-mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); color: #F7E9CF; text-shadow: 0 1px 2px rgba(36,16,4,0.7); font-weight: 700; font-size: clamp(18.5px, 1.5vw, 22px); white-space: nowrap; text-decoration: none; }
+  .nav-links > a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(10px, 1.6vw, 26px); }
+  @media (min-width: 1181px) { .nav { flex-wrap: nowrap !important; } .nav-links { flex-wrap: nowrap; } }
+  @media (min-width: 1181px) and (max-width: 1480px) {
+    .nav { padding-left: 24px !important; padding-right: 24px !important; gap: 12px !important; }
+    a.nav-plate-home { margin-right: 4px; gap: 10px; }
+    a.nav-plate-home img { height: 72px !important; width: 72px !important; }
+    .nav-links > a.nav-plate, .nav-links > a.nav-plate[href^="limoni"], .nav-links > a.nav-plate[href^="chi-siamo"], .nav-links > a.nav-plate[href^="zafferano"] { padding-left: 12px !important; padding-right: 12px !important; font-size: 18px !important; }
+    .nav-links > a.btn { font-size: 17.5px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  }
+  @media (min-width: 1181px) { .nav-links > a.nav-plate, .nav-links > a.nav-plate[href] { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 8px !important; padding-right: 8px !important; margin-left: 0 !important; } .nav-links { margin-left: clamp(8px, 1.5vw, 24px); } }
+  a.nav-plate:hover { background-color: #C99A7B; color: #FFF3DC; }
+  a.nav-plate[aria-current="page"] { color: #FFF3DC; background-color: #8E5F3E; }
+  .nav-glyph { display: block; position: relative; flex: 0 0 auto; }
+  .nav-glyph i { position: absolute; display: block; }
+  .nav-glyph-lemon { width: 28px; height: 19px; background: linear-gradient(160deg, #FFE58A 0%, #FFD84D 45%, #F2B90E 100%); clip-path: path('M 0,9.5 C 1,3.5 6,0 14,0 C 22,0 27,3.5 28,9.5 C 27,15.5 22,19 14,19 C 6,19 1,15.5 0,9.5 Z'); }
+  .nav-glyph-sprout { width: 34px; height: 22px; }
+  .nav-glyph-sprout .st1 { left: 6px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+  .nav-glyph-sprout .st2 { left: 12px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+  .nav-glyph-sprout .st3 { left: 18px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+  .nav-glyph-sprout .st4 { left: 24px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+  .nav-glyph-sprout .mass { left: 1px; top: 0; width: 32px; height: 11px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(#8FCC63, #4E8B3A); }
+  .nav-glyph-sprout .tuft-l { left: 5px; top: -2px; width: 9px; height: 7px; border-radius: 50%; background: #9AD46E; }
+  .nav-glyph-sprout .tuft-r { left: 19px; top: -1px; width: 8px; height: 6px; border-radius: 50%; background: #7FBF5A; }
+  .nav-glyph-sprout .tray { left: 2px; bottom: 0; width: 30px; height: 6px; border-radius: 1px 1px 3px 3px; background: linear-gradient(#8E5F3E, #5C3A22); }
+  .nav-glyph-crocus { width: 26px; height: 17px; }
+  .nav-glyph-crocus .pt { bottom: 0; width: 9px; height: 14px; border-radius: 50% 50% 42% 42%; background: #B983D8; }
+  .nav-glyph-crocus .pt-l { left: 0; transform: rotate(-24deg); }
+  .nav-glyph-crocus .pt-c { left: 8.5px; }
+  .nav-glyph-crocus .pt-r { right: 0; transform: rotate(24deg); }
+  .nav-glyph-crocus .st { top: 0; width: 2px; height: 7px; border-radius: 1px; background: #E2622A; }
+  .nav-glyph-crocus .st-l { left: 9px; transform: rotate(-26deg); }
+  .nav-glyph-crocus .st-c { left: 12.5px; }
+  .nav-glyph-crocus .st-r { left: 16px; transform: rotate(26deg); }
+  .nav-glyph-leaf { width: 28px; height: 14px; }
+  .nav-glyph-leaf .lf { top: 0; width: 15px; height: 10px; border-radius: 100% 0 100% 0; background: #7FBF5A; }
+  .nav-glyph-leaf .lf-l { left: 0; transform: rotate(-8deg); }
+  .nav-glyph-leaf .lf-r { right: 0; transform: rotate(172deg); background: #5F9E3E; }
+  .nav-glyph-lock { width: 16px; height: 18px; }
+  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
+  a.nav-plate-home { flex-direction: row; justify-content: flex-start; gap: 13px; min-width: 0; margin-right: 16px; padding: 0 16px 0 0; height: auto; background: none; -webkit-mask-image: none; mask-image: none; }
+  a.nav-plate-home img { height: clamp(68px, 7.2vw, 108px); width: clamp(68px, 7.2vw, 108px); border-radius: 50%; display: block; flex: 0 0 auto; }
+  .nav-plate-bar { display: block; width: 26px; height: 3px; border-radius: 2px; }
+  @media (max-width: 1180px) {
+    .nav-links { gap: 8px !important; }
+    .nav-links > a.nav-plate:first-child { margin-left: 0; }
+    .nav-links > a.nav-plate { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; height: auto; flex: 0 0 auto; padding: 12px 16px !important; font-size: 21px !important; }
+    .nav-links > a.nav-plate .nav-plate-bar { width: 5px; height: 22px; margin-left: auto; }
+    .nav-links > a.nav-plate .nav-glyph { margin-left: auto; transform: scale(1.25); transform-origin: right center; }
+    .nav-glyph-lock { width: 16px; height: 18px; }
+  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
+  a.nav-plate-home { margin-right: 0; }
+  }
+
+
+  nav.nav { flex-wrap: nowrap !important; align-items: center; position: relative; z-index: 40; }
+  .menu-btn { position: relative; margin-left: auto; flex: 0 0 auto; }
+  .menu-btn .nav-burger { display: flex !important; margin: 0 !important; flex-direction: column; justify-content: center; gap: 6px; width: 52px; height: 52px; padding: 13px; box-sizing: border-box; cursor: pointer; border-radius: 12px; background: #B98868 url('assets/targa-fascia.jpg') center / cover; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+  .menu-btn .nav-burger span { display: block; height: 2.5px; background: #3A1B08; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(2) { opacity: 0; }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+  .menu-btn .nav-links { display: none !important; position: absolute; right: 0; top: 62px; width: min(300px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 6px !important; padding: 10px !important; margin: 0 !important; box-sizing: border-box; border-radius: 14px; background: #7A5432; box-shadow: 0 16px 40px rgba(0,0,0,0.35); z-index: 60; }
+  .menu-btn .nav-toggle:checked ~ .nav-links { display: flex !important; }
+  .menu-btn .nav-links > a.nav-plate, .menu-btn .nav-links > a.nav-plate[href] { width: 100%; height: 64px !important; min-height: 64px; flex: 0 0 auto !important; flex-direction: row !important; justify-content: center !important; gap: 12px; font-size: 21px !important; padding: 0 16px !important; margin: 0 !important; }
+  .menu-btn .nav-links > a.nav-plate .nav-glyph { margin-left: 0 !important; transform: none !important; }
+  .menu-btn .nav-links > a.btn { width: 100%; height: auto !important; min-height: 52px; flex: 0 0 auto !important; justify-content: center; box-sizing: border-box; margin: 4px 0 0 !important; padding: 0 16px !important; }
+</style>
+</helmet>
+
+<nav class="nav" style="padding: 12px clamp(16px, 5vw, 72px); flex-wrap: wrap; gap: 10px 20px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: 100% 100%; background-repeat: no-repeat; background-position: center; border: 0">
+  <a class="nav-plate nav-plate-home" href="index.html" aria-label="Super Etna Food — torna alla home"><img src="assets/logo-round.png" alt="">Home</a>
+  <div class="menu-btn">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+  <label for="nav-toggle" class="nav-burger" aria-label="Apri il menù"><span></span><span></span><span></span></label>
+  <div class="nav-links">
+  <a class="nav-plate" href="limoni.html"><span>Limoni</span><span class="nav-glyph nav-glyph-lemon"></span></a>
+  <a class="nav-plate" href="microgreen.html"><span>Microgreen</span><span class="nav-glyph nav-glyph-sprout"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><i class="mass"></i><i class="tuft-l"></i><i class="tuft-r"></i><i class="tray"></i></span></a>
+  <a class="nav-plate" href="zafferano.html"><span>Zafferano</span><span class="nav-glyph nav-glyph-crocus"><i class="pt pt-l"></i><i class="pt pt-c"></i><i class="pt pt-r"></i><i class="st st-l"></i><i class="st st-c"></i><i class="st st-r"></i></span></a>
+  <a class="nav-plate" href="chi-siamo.html"><span>Il Fondo</span><span class="nav-glyph nav-glyph-leaf"><i class="lf lf-l"></i><i class="lf lf-r"></i></span></a>
+  <a class="nav-plate" href="area-riservata.html"><span>Area riservata</span><span class="nav-glyph nav-glyph-lock"><i class="sh"></i><i class="bd"></i></span></a>
+  <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px; white-space: nowrap" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+  </div>
+  </div>
+</nav>
+
+<section style="background: #0D6E08; overflow: hidden">
+  <div style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) clamp(16px, 5vw, 72px) clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(28px, 5vw, 56px); align-items: center">
+    <div style="min-width: 0">
+      <span style="display: inline-block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #1A1A1A; background: #F5E11A; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Natale 2026 · Catania e provincia</span>
+      <h1 style="font-weight: 500; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; color: #ffffff">Una cassetta di limoni sotto l'albero</h1>
+      <p style="font-size: clamp(18px, 1.7vw, 20px); line-height: 1.6; margin: 20px 0 0; max-width: 46ch; color: color-mix(in srgb, #ffffff 95%, transparent)">Limoni raccolti a mano nel nostro limoneto di Acireale, ai piedi dell'Etna, consegnati a casa tua o di chi vuoi sorprendere. Tre cassette, da <strong style="color: #F5E11A">1,50 € al kg</strong>.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+        <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px">Ordina su WhatsApp</a>
+        <a href="#cassette" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 70%, transparent); font-weight: 600; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center">Vedi le cassette ↓</a>
+      </div>
+    </div>
+    <figure style="margin: 0; position: relative; min-width: 0">
+      <img src="assets/natale-limoni-etna.jpg" alt="Sette limoni appena raccolti in fila, dal più grande al più piccolo, davanti al limoneto e all'Etna" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0% 70%; border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.28)">
+      <div style="position: absolute; left: clamp(10px, 3vw, 22px); top: clamp(10px, 3vw, 22px); width: clamp(104px, 14vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #F5E11A; color: #1A1A1A; display: grid; place-content: center; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transform: rotate(-8deg)">
+        <span style="font-size: 14px; font-weight: 600; line-height: 1">da</span>
+        <span style="font-family: var(--font-heading); font-size: clamp(28px, 3.6vw, 34px); line-height: 1.05">1,50 €</span>
+        <span style="font-size: 14px; font-weight: 600; line-height: 1">al kg</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
+  <section id="cassette" style="padding: clamp(44px, 7vw, 80px) 0 0; scroll-margin-top: 12px">
+    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Scegli la cassetta</h2>
+    <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Primofiore, il limone dell'inverno: tanto succo e la buccia profumata. Ordini su WhatsApp e consegno a Catania e in tutta la provincia.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; margin-top: 28px">
+      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.07); display: flex; flex-direction: column">
+        <img src="assets/natale-cassette-fiocchi.jpg" alt="Tre cassette di limoni appena raccolti, legate con fiocchi colorati e con l'etichetta Super Etna Food" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 45%">
+        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
+          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta piccola</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
+            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">5 kg</h3>
+            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">10 €</strong><span style="font-size: 16px; color: #4A4440">2,00 € al kg</span></span>
+          </div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Giusta per una famiglia: spremute, dolci, insalate e il profumo di limone in cucina per tutte le feste.</p>
+          <a href="{{ wa5 }}" target="_blank" rel="noopener" onClick="{{ conta5 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 5 kg</a>
+        </div>
+      </article>
+      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.07); display: flex; flex-direction: column">
+        <img src="assets/natale-cassette-fiocchi-2.jpg" alt="Cassetta di limoni con fiocco azzurro ed etichetta Super Etna Food" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 78% 50%">
+        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
+          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta media</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
+            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">10 kg</h3>
+            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">17,50 €</strong><span style="font-size: 16px; color: #4A4440">1,75 € al kg</span></span>
+          </div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Per il pranzo di Natale, per chi fa la spremuta ogni mattina o da dividere con i parenti.</p>
+          <a href="{{ wa10 }}" target="_blank" rel="noopener" onClick="{{ conta10 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 10 kg</a>
+        </div>
+      </article>
+      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 3px #E8A838, 0 6px 20px rgba(16,32,24,0.1); display: flex; flex-direction: column; position: relative">
+        <span style="position: absolute; left: 16px; top: 16px; background: #E8A838; color: #2A1A00; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; border-radius: 999px; padding: 6px 12px">La più conveniente</span>
+        <img src="assets/etna-cassetta-limoni.jpg" alt="Cassetta famiglia di limoni appena raccolti nel limoneto, con l'Etna sullo sfondo" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 80%">
+        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
+          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta grande</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
+            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">20 kg</h3>
+            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">30 €</strong><span style="font-size: 16px; color: #4A4440">1,50 € al kg</span></span>
+          </div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Per chi prepara il limoncello o la marmellata, o da dividere con vicini e amici: il prezzo al kg più basso.</p>
+          <a href="{{ wa20 }}" target="_blank" rel="noopener" onClick="{{ conta20 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 20 kg</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0">
+    <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #0A5806; margin-bottom: 10px">In tre passi</span>
+    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Come ordinare</h2>
+    <ol style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">1</span><strong style="font-size: 19px">Scrivimi su WhatsApp</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Dimmi quale cassetta vuoi, quante e l'indirizzo di consegna.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">2</span><strong style="font-size: 19px">Fissiamo il giorno</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Ti propongo giorno e orario della consegna, prima di Natale.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">3</span><strong style="font-size: 19px">Arrivano i limoni</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Li porto io, a casa tua o di chi vuoi fare felice.</span></li>
+    </ol>
+  </section>
+
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+    <div style="min-width: 0; background: color-mix(in srgb, #0D6E08 10%, var(--color-bg)); border-radius: 22px; padding: clamp(22px, 3.5vw, 34px)">
+      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; margin: 0">Dove consegno</h2>
+      <p style="margin: 12px 0 0; font-size: 17.5px; line-height: 1.6">A <strong>Catania</strong> e in tutta la provincia: Acireale, Aci Castello, Aci Catena, Gravina, Misterbianco, San Giovanni la Punta, Giarre, Paternò e gli altri comuni. Il giorno lo decidiamo insieme su WhatsApp.</p>
+    </div>
+    <div style="min-width: 0; background: color-mix(in srgb, #E8A838 16%, var(--color-bg)); border-radius: 22px; overflow: hidden">
+      <img src="assets/natale-cassetta-fiocco-verde.jpg" alt="Cassetta di limoni con fiocco verde ed etichetta Super Etna Food con il QR del sito" loading="lazy" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 45%">
+      <div style="padding: clamp(22px, 3.5vw, 34px)">
+      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; margin: 0">È un regalo?</h2>
+      <p style="margin: 12px 0 0; font-size: 17.5px; line-height: 1.6">Scrivimi nome e indirizzo di chi la riceve: consegno la cassetta direttamente a lui. Un regalo che si usa davvero, e che sa di Sicilia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin: clamp(48px, 7vw, 84px) 0 0; background: #0D6E08; color: #ffffff; border-radius: 26px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px">
+    <div style="min-width: 0; flex: 1 1 360px">
+      <h2 style="font-weight: 500; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; margin: 0; color: #ffffff">Ordina la tua cassetta di Natale</h2>
+      <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: color-mix(in srgb, #ffffff 95%, transparent)">5 kg a 10 € · 10 kg a 17,50 € · 20 kg a 30 € · consegna a Catania e provincia. WhatsApp e telefono: <a href="tel:+393515286188" style="color: #F5E11A; font-weight: 700; white-space: nowrap">351 528 6188</a></p>
+    </div>
+    <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 56px; padding: 0 28px; text-decoration: none; display: inline-flex; align-items: center">Scrivimi su WhatsApp</a>
+  </section>
+
+  <p style="margin: clamp(32px, 5vw, 48px) 0 0; font-size: 18px; line-height: 1.6">Vuoi i limoni anche dopo le feste? <a href="adotta.html" style="font-weight: 600">Adotta un albero del limoneto →</a></p>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
+  <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
+    <p style="margin: 0">Super Etna Food® — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876 · <a href="privacy.html">Privacy</a></p>
+    <p style="margin: 0">Super Etna Food® è un marchio registrato: nome e logo non si possono usare senza autorizzazione.</p>
+  </footer>
+</div>
+
+<aside id="privacy-banner" role="region" aria-label="Informativa privacy" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0D6E08; color: #ffffff; padding: 16px clamp(16px, 5vw, 48px); box-shadow: 0 -6px 24px rgba(0,0,0,0.18)">
+  <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+    <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics per capire meglio quali pagine vengono lette. I dati non vengono diffusi né venduti. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <button type="button" id="privacy-rifiuta" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 60%, transparent); font-weight: 600; font-size: 17px; border-radius: 999px; white-space: nowrap; cursor: pointer">Solo essenziali</button>
+      <button type="button" id="privacy-accetta" class="btn" style="background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 17.5px; border-radius: 999px; white-space: nowrap; cursor: pointer">Accetta</button>
+    </div>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  WA = '393515286188';
+  renderVals() {
+    const link = t => 'https://wa.me/' + this.WA + '?text=' + encodeURIComponent(t);
+    const conta = (path, title) => () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+    return {
+      wa5: link('Ciao Antonio! Vorrei ordinare per Natale la cassetta di limoni da 5 kg (10 €).\nQuante cassette: 1\nIndirizzo di consegna: '),
+      wa10: link('Ciao Antonio! Vorrei ordinare per Natale la cassetta di limoni da 10 kg (17,50 €).\nQuante cassette: 1\nIndirizzo di consegna: '),
+      waInfo: link('Ciao Antonio! Vorrei ordinare una cassetta di limoni per Natale.\nCassetta da 5 kg (10 €), 10 kg (17,50 €) o 20 kg (30 €): \nIndirizzo di consegna: '),
+      conta5: conta('natale-whatsapp-5kg', 'Natale: WhatsApp cassetta 5 kg'),
+      wa20: link('Ciao Antonio! Vorrei ordinare per Natale la cassetta di limoni da 20 kg (30 €).\nQuante cassette: 1\nIndirizzo di consegna: '),
+      conta20: conta('natale-whatsapp-20kg', 'Natale: WhatsApp cassetta 20 kg'),
+      conta10: conta('natale-whatsapp-10kg', 'Natale: WhatsApp cassetta 10 kg'),
+      contaInfo: conta('natale-whatsapp', 'Natale: WhatsApp generico')
+    };
+  }
+}
+</script>
+</body>
+</html>
