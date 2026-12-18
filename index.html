@@ -156,13 +156,13 @@
         </div>
           </div>
         </div>
-        <aside aria-label="Adotta un limone" style="margin-top: 28px; background: #F5E11A; color: #2A2400; box-shadow: 0 10px 30px color-mix(in srgb, #000000 28%, transparent); border-radius: 18px; padding: clamp(20px, 3vw, 32px) clamp(20px, 3.5vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+        <aside aria-label="Offerta di Natale" style="margin-top: 28px; background: #F5E11A; color: #2A2400; box-shadow: 0 10px 30px color-mix(in srgb, #000000 28%, transparent); border-radius: 18px; padding: clamp(20px, 3vw, 32px) clamp(20px, 3.5vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
     <div style="min-width: 0; flex: 1 1 260px">
-      <span style="display: block; font-size: 15.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0A5806; margin-bottom: 8px">Idea regalo di Natale · spedito in tutta Italia</span>
-      <p style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; margin: 0">Regala un vero albero di limoni sotto l’Etna, con il suo nome inciso sopra. I limoni arrivano a casa sua, ovunque in Italia, a 30 €.</p>
-      <p style="font-size: 17px; line-height: 1.5; margin: 10px 0 0; color: #2A2400">Foto, certificato e un videogioco nel limoneto inclusi.</p>
+      <span style="display: block; font-size: 15.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0A5806; margin-bottom: 8px">Offerta di Natale · Catania e provincia</span>
+      <p style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; margin: 0">Una cassetta di limoni sotto l’albero: 20 kg a 1,50 € al kg, consegnata entro 2 giorni.</p>
+      <p style="font-size: 17px; line-height: 1.5; margin: 10px 0 0; color: #2A2400">Anche 5 kg a 10 € e 10 kg a 17,50 €. Si ordina su WhatsApp.</p>
     </div>
-    <a class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; white-space: nowrap" href="adotta.html">Regalalo a 30 € →</a>
+    <a class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; white-space: nowrap" href="natale.html" onClick="{{ contaBox }}">Vedi l’offerta →</a>
   </aside>
       </div>
       
@@ -313,12 +313,29 @@
   </section>
 
   <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
-    <p style="margin: 0">Super Etna Food® — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876 · <a href="privacy.html">Privacy</a></p>
-    <p style="margin: 0">Super Etna Food® è un marchio registrato: nome e logo non si possono usare senza autorizzazione.</p>
-    <p style="margin: 0">Si vende direttamente dal produttore. Le quantità le decide la raccolta del giorno.</p>
+    <p style="margin: 0">Super Etna Food® — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876 · Si vende direttamente dal produttore</p>
+    <p style="margin: 0">Super Etna Food® è un marchio registrato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a></p>
   </footer>
 </div>
 
+<sc-if value="{{ promo }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px">
+  <button type="button" onClick="{{ chiudiPromo }}" aria-label="Chiudi l'offerta" tabIndex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: rgba(10, 20, 12, 0.62); cursor: pointer"></button>
+  <div role="dialog" aria-modal="true" aria-labelledby="promo-titolo" style="position: relative; width: min(100%, 440px); max-height: calc(100vh - 32px); overflow: auto; background: #ffffff; color: #1A1A1A; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
+    <img src="assets/natale-limoni-etna.jpg" alt="Limoni appena raccolti in fila davanti al limoneto e all'Etna" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 0% 70%">
+    <button type="button" onClick="{{ chiudiPromo }}" aria-label="Chiudi" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: #1A1A1A; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2)">×</button>
+    <div style="padding: 22px 24px 24px">
+      <span style="display: inline-block; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #1A1A1A; background: #F5E11A; border-radius: 999px; padding: 5px 12px">Offerta di Natale</span>
+      <h2 id="promo-titolo" style="font-weight: 500; font-size: 30px; line-height: 1.1; margin: 14px 0 0">Una cassetta di limoni sotto l’albero</h2>
+      <p style="font-size: 18px; line-height: 1.5; margin: 10px 0 0"><strong>20 kg a 1,50 € al kg</strong>, consegnata a Catania e provincia entro 2 giorni.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">
+        <a class="btn" href="natale.html" onClick="{{ contaPopup }}" style="flex: 1 1 auto; justify-content: center; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center">Scopri l’offerta</a>
+        <button type="button" class="btn" onClick="{{ chiudiPromo }}" style="background: transparent; color: #1A1A1A; border-color: color-mix(in srgb, #1A1A1A 30%, transparent); font-weight: 600; font-size: 17px; border-radius: 999px; min-height: 52px; cursor: pointer">Non ora</button>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
 <aside id="privacy-banner" role="region" aria-label="Informativa privacy" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0D6E08; color: #ffffff; padding: 16px clamp(16px, 5vw, 48px); box-shadow: 0 -6px 24px rgba(0,0,0,0.18)">
   <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
     <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics per capire meglio quali pagine vengono lette. I dati non vengono diffusi né venduti. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
@@ -331,13 +348,37 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;mostraTabella&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sezioni della home&quot;},&quot;mostraStoria&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sezioni della home&quot;}}">
 class Component extends DCLogic {
-  state = { nLiberi: 100 };
+  state = { nLiberi: 100, promo: false };
   componentDidMount() {
+    // pop-up dell'offerta di Natale: una volta per visita, fino al 25 dicembre
+    let visto = false;
+    try { visto = sessionStorage.getItem('sef-promo-natale') === '1'; } catch (e) {}
+    if (!visto && new Date() <= new Date('2026-12-25T23:59:59')) {
+      this._tPromo = setTimeout(() => this.setState({ promo: true }), 1500);
+      this._escPromo = (e) => { if (e.key === 'Escape' && this.state.promo) this.chiudiPromo(); };
+      window.addEventListener('keydown', this._escPromo);
+    }
     const S = window.SEF; if (!S) return;
     S.chiama('disponibili').then(r => { if (r && r.liberi != null) this.setState({ nLiberi: r.liberi }); }, () => {});
   }
+  componentWillUnmount() {
+    clearTimeout(this._tPromo);
+    if (this._escPromo) window.removeEventListener('keydown', this._escPromo);
+  }
+  chiudiPromo() {
+    try { sessionStorage.setItem('sef-promo-natale', '1'); } catch (e) {}
+    this.setState({ promo: false });
+  }
+  conta(path, title) {
+    try { sessionStorage.setItem('sef-promo-natale', '1'); } catch (e) {}
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+  }
   renderVals() {
     return {
+      promo: this.state.promo,
+      chiudiPromo: () => this.chiudiPromo(),
+      contaPopup: () => this.conta('home-popup-natale', 'Home: pop-up offerta di Natale'),
+      contaBox: () => this.conta('home-box-natale', 'Home: riquadro offerta di Natale'),
       nLiberi: this.state.nLiberi,
       mostraTabella: this.props.mostraTabella ?? true,
       mostraStoria: this.props.mostraStoria ?? true,

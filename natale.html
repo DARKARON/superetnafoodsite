@@ -188,12 +188,15 @@
   </div>
 </nav>
 
-<section style="background: #0D6E08; overflow: hidden">
+<section style="background-color: #0D6E08; background-image: radial-gradient(rgba(255,255,255,0.18) 1.6px, transparent 2.2px), radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.6px); background-size: 52px 52px, 26px 26px; background-position: 0 0, 13px 19px; overflow: hidden; position: relative">
+  <span aria-hidden="true" style="position: absolute; top: 18px; right: 4%; font-size: 64px; line-height: 1; color: rgba(255,255,255,0.16); pointer-events: none">❄</span>
+  <span aria-hidden="true" style="position: absolute; bottom: 22px; left: 46%; font-size: 40px; line-height: 1; color: rgba(255,255,255,0.13); pointer-events: none">❄</span>
+  <span aria-hidden="true" style="position: absolute; top: 46%; left: 2%; font-size: 30px; line-height: 1; color: rgba(255,255,255,0.12); pointer-events: none">❄</span>
   <div style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) clamp(16px, 5vw, 72px) clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(28px, 5vw, 56px); align-items: center">
     <div style="min-width: 0">
-      <span style="display: inline-block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #1A1A1A; background: #F5E11A; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Natale 2026 · Catania e provincia</span>
+      <span style="display: inline-block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #ffffff; background: #B3261E; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px; box-shadow: 0 0 0 2px #F5E11A">★ Natale 2026 · Catania e provincia</span>
       <h1 style="font-weight: 500; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; color: #ffffff">Una cassetta di limoni sotto l'albero</h1>
-      <p style="font-size: clamp(18px, 1.7vw, 20px); line-height: 1.6; margin: 20px 0 0; max-width: 46ch; color: color-mix(in srgb, #ffffff 95%, transparent)">Limoni raccolti a mano nel nostro limoneto di Acireale, ai piedi dell'Etna, consegnati a casa tua o di chi vuoi sorprendere. Tre cassette, da <strong style="color: #F5E11A">1,50 € al kg</strong>.</p>
+      <p style="font-size: clamp(18px, 1.7vw, 20px); line-height: 1.6; margin: 20px 0 0; max-width: 46ch; color: color-mix(in srgb, #ffffff 95%, transparent)">Raccolti a mano ai piedi dell'Etna. <strong style="color: #F5E11A">20 kg a 1,50 € al kg</strong></p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
         <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px">Ordina su WhatsApp</a>
         <a href="#cassette" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 70%, transparent); font-weight: 600; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center">Vedi le cassette ↓</a>
@@ -201,7 +204,7 @@
     </div>
     <figure style="margin: 0; position: relative; min-width: 0">
       <img src="assets/natale-limoni-etna.jpg" alt="Sette limoni appena raccolti in fila, dal più grande al più piccolo, davanti al limoneto e all'Etna" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0% 70%; border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.28)">
-      <div style="position: absolute; left: clamp(10px, 3vw, 22px); top: clamp(10px, 3vw, 22px); width: clamp(104px, 14vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #F5E11A; color: #1A1A1A; display: grid; place-content: center; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transform: rotate(-8deg)">
+      <div style="position: absolute; left: clamp(10px, 3vw, 22px); top: clamp(10px, 3vw, 22px); width: clamp(104px, 14vw, 132px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E0473C, #B3261E 62%, #7E1913); color: #ffffff; border: 3px solid #F5E11A; display: grid; place-content: center; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transform: rotate(-8deg)">
         <span style="font-size: 14px; font-weight: 600; line-height: 1">da</span>
         <span style="font-family: var(--font-heading); font-size: clamp(28px, 3.6vw, 34px); line-height: 1.05">1,50 €</span>
         <span style="font-size: 14px; font-weight: 600; line-height: 1">al kg</span>
@@ -212,77 +215,84 @@
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
   <section id="cassette" style="padding: clamp(44px, 7vw, 80px) 0 0; scroll-margin-top: 12px">
+    <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #B3261E; margin-bottom: 10px">★ Le cassette di Natale</span>
     <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Scegli la cassetta</h2>
-    <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Primofiore, il limone dell'inverno: tanto succo e la buccia profumata. Ordini su WhatsApp e consegno a Catania e in tutta la provincia.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; margin-top: 28px">
-      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.07); display: flex; flex-direction: column">
-        <img src="assets/natale-cassette-fiocchi.jpg" alt="Tre cassette di limoni appena raccolti, legate con fiocchi colorati e con l'etichetta Super Etna Food" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 45%">
-        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
-          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta piccola</span>
-          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
-            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">5 kg</h3>
-            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">10 €</strong><span style="font-size: 16px; color: #4A4440">2,00 € al kg</span></span>
+    <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Primofiore appena raccolto. Ordini su WhatsApp, consegna a Catania e provincia <strong>entro 2 giorni</strong>.</p>
+    <div style="margin-top: 28px; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.08)">
+      <div aria-hidden="true" style="height: 10px; background: repeating-linear-gradient(135deg, #B3261E 0 14px, #ffffff 14px 28px)"></div>
+      <img src="assets/natale-cassette-fiocchi.jpg" alt="Cassette di limoni appena raccolti, legate con fiocchi colorati e con l'etichetta Super Etna Food" loading="lazy" style="display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 45%">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 28px; align-items: center; padding: clamp(18px, 2.6vw, 24px) clamp(20px, 3vw, 32px)">
+        <div style="min-width: 0">
+          <span style="display: block; font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta piccola</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 6px">
+            <h3 style="font-weight: 500; font-size: 30px; line-height: 1.05; margin: 0">5 kg</h3>
+            <strong style="font-size: 30px; line-height: 1; letter-spacing: -0.01em">10 €</strong>
+            <span style="font-size: 16px; color: #4A4440">2,00 € al kg</span>
           </div>
-          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Giusta per una famiglia: spremute, dolci, insalate e il profumo di limone in cucina per tutte le feste.</p>
-          <a href="{{ wa5 }}" target="_blank" rel="noopener" onClick="{{ conta5 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 5 kg</a>
+          <p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #3A3532">Per una famiglia, per tutte le feste.</p>
         </div>
-      </article>
-      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.07); display: flex; flex-direction: column">
-        <img src="assets/natale-cassette-fiocchi-2.jpg" alt="Cassetta di limoni con fiocco azzurro ed etichetta Super Etna Food" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 78% 50%">
-        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
-          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta media</span>
-          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
-            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">10 kg</h3>
-            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">17,50 €</strong><span style="font-size: 16px; color: #4A4440">1,75 € al kg</span></span>
+        <a href="{{ wa5 }}" target="_blank" rel="noopener" onClick="{{ conta5 }}" class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 5 kg</a>
+      </div>
+      <div style="border-top: 1px solid #ECE6DC; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 28px; align-items: center; padding: clamp(18px, 2.6vw, 24px) clamp(20px, 3vw, 32px)">
+        <div style="min-width: 0">
+          <span style="display: block; font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta media</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 6px">
+            <h3 style="font-weight: 500; font-size: 30px; line-height: 1.05; margin: 0">10 kg</h3>
+            <strong style="font-size: 30px; line-height: 1; letter-spacing: -0.01em">17,50 €</strong>
+            <span style="font-size: 16px; color: #4A4440">1,75 € al kg</span>
           </div>
-          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Per il pranzo di Natale, per chi fa la spremuta ogni mattina o da dividere con i parenti.</p>
-          <a href="{{ wa10 }}" target="_blank" rel="noopener" onClick="{{ conta10 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 10 kg</a>
+          <p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #3A3532">Per il pranzo di Natale e le spremute.</p>
         </div>
-      </article>
-      <article style="min-width: 0; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 3px #E8A838, 0 6px 20px rgba(16,32,24,0.1); display: flex; flex-direction: column; position: relative">
-        <span style="position: absolute; left: 16px; top: 16px; background: #E8A838; color: #2A1A00; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; border-radius: 999px; padding: 6px 12px">La più conveniente</span>
-        <img src="assets/etna-cassetta-limoni.jpg" alt="Cassetta famiglia di limoni appena raccolti nel limoneto, con l'Etna sullo sfondo" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 80%">
-        <div style="padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; flex: 1; align-content: start">
-          <span style="font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta grande</span>
-          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
-            <h3 style="font-weight: 500; font-size: 32px; line-height: 1.05; margin: 0">20 kg</h3>
-            <span style="text-align: right"><strong style="display: block; font-size: 40px; line-height: 1; letter-spacing: -0.01em">30 €</strong><span style="font-size: 16px; color: #4A4440">1,50 € al kg</span></span>
+        <a href="{{ wa10 }}" target="_blank" rel="noopener" onClick="{{ conta10 }}" class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 10 kg</a>
+      </div>
+      <div style="background: color-mix(in srgb, #E8A838 14%, #ffffff); border-top: 1px solid #ECE6DC; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 28px; align-items: center; padding: clamp(18px, 2.6vw, 24px) clamp(20px, 3vw, 32px)">
+        <div style="min-width: 0">
+          <span style="display: block; font-size: 14.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #0A5806">Cassetta grande <span style="display: inline-block; vertical-align: middle; margin-left: 8px; background: #B3261E; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: none; border-radius: 999px; padding: 4px 10px">La più conveniente</span></span>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 6px">
+            <h3 style="font-weight: 500; font-size: 30px; line-height: 1.05; margin: 0">20 kg</h3>
+            <strong style="font-size: 30px; line-height: 1; letter-spacing: -0.01em">30 €</strong>
+            <span style="font-size: 16px; color: #4A4440">1,50 € al kg</span>
           </div>
-          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3532">Per chi prepara il limoncello o la marmellata, o da dividere con vicini e amici: il prezzo al kg più basso.</p>
-          <a href="{{ wa20 }}" target="_blank" rel="noopener" onClick="{{ conta20 }}" class="btn" style="margin-top: auto; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 20 kg</a>
+          <p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #3A3532">Per il limoncello o da dividere. Il prezzo più basso.</p>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <section style="padding: clamp(48px, 7vw, 84px) 0 0">
-    <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #0A5806; margin-bottom: 10px">In tre passi</span>
-    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Come ordinare</h2>
-    <ol style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
-      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">1</span><strong style="font-size: 19px">Scrivimi su WhatsApp</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Dimmi quale cassetta vuoi, quante e l'indirizzo di consegna.</span></li>
-      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">2</span><strong style="font-size: 19px">Fissiamo il giorno</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Ti propongo giorno e orario della consegna, prima di Natale.</span></li>
-      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">3</span><strong style="font-size: 19px">Arrivano i limoni</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Li porto io, a casa tua o di chi vuoi fare felice.</span></li>
-    </ol>
-  </section>
-
-  <section style="padding: clamp(48px, 7vw, 84px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
-    <div style="min-width: 0; background: color-mix(in srgb, #0D6E08 10%, var(--color-bg)); border-radius: 22px; padding: clamp(22px, 3.5vw, 34px)">
-      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; margin: 0">Dove consegno</h2>
-      <p style="margin: 12px 0 0; font-size: 17.5px; line-height: 1.6">A <strong>Catania</strong> e in tutta la provincia: Acireale, Aci Castello, Aci Catena, Gravina, Misterbianco, San Giovanni la Punta, Giarre, Paternò e gli altri comuni. Il giorno lo decidiamo insieme su WhatsApp.</p>
-    </div>
-    <div style="min-width: 0; background: color-mix(in srgb, #E8A838 16%, var(--color-bg)); border-radius: 22px; overflow: hidden">
-      <img src="assets/natale-cassetta-fiocco-verde.jpg" alt="Cassetta di limoni con fiocco verde ed etichetta Super Etna Food con il QR del sito" loading="lazy" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 45%">
-      <div style="padding: clamp(22px, 3.5vw, 34px)">
-      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; margin: 0">È un regalo?</h2>
-      <p style="margin: 12px 0 0; font-size: 17.5px; line-height: 1.6">Scrivimi nome e indirizzo di chi la riceve: consegno la cassetta direttamente a lui. Un regalo che si usa davvero, e che sa di Sicilia.</p>
+        <a href="{{ wa20 }}" target="_blank" rel="noopener" onClick="{{ conta20 }}" class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 600; font-size: 17.5px; border-radius: 999px; min-height: 52px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Ordina la cassetta da 20 kg</a>
       </div>
     </div>
   </section>
 
-  <section style="margin: clamp(48px, 7vw, 84px) 0 0; background: #0D6E08; color: #ffffff; border-radius: 26px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px">
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0">
+    <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #B3261E; margin-bottom: 10px">★ In tre passi</span>
+    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Come ordinare</h2>
+    <ol style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">1</span><strong style="font-size: 19px">Scrivimi su WhatsApp</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Cassetta e indirizzo.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">2</span><strong style="font-size: 19px">Fissiamo il giorno</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Entro 2 giorni, orario concordato.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0D6E08; color: #ffffff; font-weight: 700; font-size: 18px">3</span><strong style="font-size: 19px">Arrivano i limoni</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">A casa tua o di chi vuoi.</span></li>
+    </ol>
+  </section>
+
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0">
+    <div aria-hidden="true" style="height: 10px; border-radius: 22px 22px 0 0; background: repeating-linear-gradient(135deg, #B3261E 0 14px, #ffffff 14px 28px)"></div>
+    <div style="min-width: 0; background: color-mix(in srgb, #E8A838 16%, var(--color-bg)); border-radius: 0 0 22px 22px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch">
+      <img src="assets/natale-cassetta-fiocco-verde.jpg" alt="Cassetta di limoni con fiocco verde ed etichetta Super Etna Food con il QR del sito" loading="lazy" style="display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: center 45%">
+      <div style="padding: clamp(22px, 3.5vw, 40px); align-self: center">
+      <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #B3261E; margin-bottom: 8px">★ Idea regalo</span>
+      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; margin: 0">È un regalo?</h2>
+      <p style="margin: 12px 0 0; font-size: 17.5px; line-height: 1.6">Dammi nome e indirizzo di chi la riceve: consegno direttamente a lui.</p>
+      <div style="margin-top: 22px; padding-top: 20px; border-top: 1px dashed color-mix(in srgb, #B3261E 45%, transparent)">
+        <span style="display: block; font-size: 14.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #B3261E">Per le aziende</span>
+        <h3 style="font-weight: 500; font-size: clamp(22px, 2.6vw, 27px); line-height: 1.15; margin: 6px 0 0">La cassetta nel cesto di Natale aziendale</h3>
+        <p style="margin: 8px 0 0; font-size: 17.5px; line-height: 1.6">Mettila nei cesti per clienti e dipendenti a un <strong>prezzo promozionale riservato alle aziende</strong>. Dimmi quante te ne servono e di che formato.</p>
+        <a href="{{ waAziende }}" target="_blank" rel="noopener" onClick="{{ contaAziende }}" class="btn" style="margin-top: 16px; background: #B3261E; color: #ffffff; border-color: #B3261E; font-weight: 700; font-size: 17.5px; border-radius: 999px; min-height: 52px; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Chiedi il prezzo per aziende</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin: clamp(48px, 7vw, 84px) 0 0; background-color: #0D6E08; background-image: radial-gradient(rgba(255,255,255,0.18) 1.6px, transparent 2.2px), radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.6px); background-size: 52px 52px, 26px 26px; background-position: 0 0, 13px 19px; border-top: 6px solid #B3261E; color: #ffffff; border-radius: 26px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px">
     <div style="min-width: 0; flex: 1 1 360px">
+      <span style="display: block; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #F5E11A; margin-bottom: 10px">★ Buone feste da Super Etna Food®</span>
       <h2 style="font-weight: 500; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; margin: 0; color: #ffffff">Ordina la tua cassetta di Natale</h2>
-      <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: color-mix(in srgb, #ffffff 95%, transparent)">5 kg a 10 € · 10 kg a 17,50 € · 20 kg a 30 € · consegna a Catania e provincia. WhatsApp e telefono: <a href="tel:+393515286188" style="color: #F5E11A; font-weight: 700; white-space: nowrap">351 528 6188</a></p>
+      <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: color-mix(in srgb, #ffffff 95%, transparent)">5 kg 10 € · 10 kg 17,50 € · 20 kg 30 € · Catania e provincia · consegna in 2 giorni.<br>WhatsApp <a href="tel:+393515286188" style="color: #F5E11A; font-weight: 700; white-space: nowrap">351 528 6188</a></p>
     </div>
     <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 56px; padding: 0 28px; text-decoration: none; display: inline-flex; align-items: center">Scrivimi su WhatsApp</a>
   </section>
@@ -292,8 +302,8 @@
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
   <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
-    <p style="margin: 0">Super Etna Food® — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876 · <a href="privacy.html">Privacy</a></p>
-    <p style="margin: 0">Super Etna Food® è un marchio registrato: nome e logo non si possono usare senza autorizzazione.</p>
+    <p style="margin: 0">Super Etna Food® — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876</p>
+    <p style="margin: 0">Super Etna Food® è un marchio registrato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a></p>
   </footer>
 </div>
 
@@ -321,7 +331,9 @@ class Component extends DCLogic {
       wa20: link('Ciao Antonio! Vorrei ordinare per Natale la cassetta di limoni da 20 kg (30 €).\nQuante cassette: 1\nIndirizzo di consegna: '),
       conta20: conta('natale-whatsapp-20kg', 'Natale: WhatsApp cassetta 20 kg'),
       conta10: conta('natale-whatsapp-10kg', 'Natale: WhatsApp cassetta 10 kg'),
-      contaInfo: conta('natale-whatsapp', 'Natale: WhatsApp generico')
+      contaInfo: conta('natale-whatsapp', 'Natale: WhatsApp generico'),
+      waAziende: link('Ciao Antonio! Scrivo per un\'azienda: vorremmo inserire le vostre cassette di limoni nei cesti di Natale.\nAzienda: \nQuante cassette e di che formato (5, 10 o 20 kg): \nConsegna entro il: '),
+      contaAziende: conta('natale-whatsapp-aziende', 'Natale: WhatsApp cesti aziendali')
     };
   }
 }
