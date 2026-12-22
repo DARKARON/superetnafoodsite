@@ -399,7 +399,7 @@ if (!SEF_SITO_VERO) SEF_API_URL = '';
     argento: { nome: 'Argento', per: 'Adottante a distanza', bg: 'assets/targhetta-argento.jpg', fondo: '#B9BCC0', ink: '#7A5208', ombra: 'none', foto: '76.7%', vuota: '#7A5208' },
     oro: { nome: 'Oro', per: 'Adottante da vicino', bg: 'assets/targhetta-oro.jpg', fondo: '#D1A94A', ink: '#FAFBFC', ombra: 'none', foto: '76.7%', vuota: '#FAFBFC' }
   };
-  S.FORMULA_METALLO = { "Il tuo albero sull'Etna": 'bronzo', 'Spedito in Italia': 'argento', 'Il raccolto a casa tua': 'argento', 'Una stagione di limoni': 'argento', 'Dal fondo alle tue mani': 'oro' };
+  S.FORMULA_METALLO = { 'Mezzo limone · bronzo': 'bronzo', 'Un limone · argento': 'argento', "Il tuo albero sull'Etna · oro": 'oro', 'Mezzo limone': 'bronzo', 'Un limone': 'argento', "Il tuo albero sull'Etna": 'bronzo', 'Spedito in Italia': 'argento', 'Il raccolto a casa tua': 'argento', 'Una stagione di limoni': 'argento', 'Dal fondo alle tue mani': 'oro' };
   S.metallo = function (a) { var k = (a && a.targa) || (a && S.FORMULA_METALLO[a.formula]) || 'bronzo'; return Object.assign({ chiave: k }, S.METALLI[k] || S.METALLI.bronzo); };
   S.scaricaFoto = function (a) {
     return storia(a).then(function (c) { return blob(c, 'image/png'); }).then(function (b) { scarica(b, 'certificato-albero-' + S.pad(a.numero) + '.png'); return 'scaricato'; });

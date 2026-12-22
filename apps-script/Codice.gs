@@ -13,14 +13,41 @@ const TAB = {
 const DATI = ['password','adottante','email','formula','inizio','varieta','posizione','impianto','ultimaRaccolta','note','certificato','consegne','targa','telefono','consegnaPref'];
 const ALBERI_ADOTTABILI = 100;
 const CARTELLA_FOTO_PIANTE = '1aH70DmThPMvNrok_b-BvNOty8IHYoB8S'; // cartella Drive "foto-piante": file chiamati pianta-NUMERO-AAAA-MM-GG…jpg
+const CARTELLA_TEAM = '10xfuEJOyI2PqN12K1fY3VVpxRazZSUuX'; // cartella Drive "team-agenti": avvisi-AGENTE-AAAA-MM-GG.json e risposte-ant.json
 const SITO = 'https://www.superetnafood.it/area-riservata.html';
 // Acquisto online: prezzi (in euro) per formula e zona. Il prezzo vero lo decide sempre questo file, mai la pagina.
 const PREZZI = {
-  bronzo:  { nome: "Il tuo albero sull'Etna", targa: 'bronzo',  italia: 30,  catania: 20 },
-  argento: { nome: 'Spedito in Italia',       targa: 'argento', italia: 75,  catania: 40 },
-  oro:     { nome: 'Dal fondo alle tue mani', targa: 'oro',     italia: 130, catania: 80 }
+  bronzo:  { nome: 'Mezzo limone · bronzo', targa: 'bronzo',  italia: 30,  catania: 20 },
+  argento: { nome: 'Un limone · argento', targa: 'argento', italia: 75,  catania: 40 },
+  oro:     { nome: "Il tuo albero sull'Etna · oro", targa: 'oro',     italia: 130, catania: 80 }
 };
 const ORE_PRENOTAZIONE = 6; // un albero scelto ma non pagato torna libero dopo queste ore
+
+// ----- team di agenti: avvisi del lunedì, letti dal gestionale di campo -----
+function risposteTeam() {
+  const it = DriveApp.getFolderById(CARTELLA_TEAM).getFilesByName('risposte-ant.json');
+  const f = it.hasNext() ? it.next() : null;
+  let v = {}; if (f) try { v = JSON.parse(f.getBlob().getDataAsString('UTF-8')) || {}; } catch (e) { v = {}; }
+  return { file: f, v: v };
+}
+function leggiTeam() {
+  const it = DriveApp.getFolderById(CARTELLA_TEAM).getFiles(), trovati = {};
+  const limite = Utilities.formatDate(new Date(Date.now() - 60 * 86400000), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  while (it.hasNext()) {
+    const f = it.next(), m = String(f.getName()).match(/^avvisi-([a-z]+)-(\d{4}-\d{2}-\d{2}).*\.json$/);
+    if (!m || m[2] < limite) continue;
+    const k = m[1] + m[2], quando = f.getLastUpdated().getTime();
+    if (!trovati[k] || trovati[k].quando < quando) trovati[k] = { f: f, agente: m[1], data: m[2], quando: quando };
+  }
+  const risp = risposteTeam().v, avvisi = [], giri = [];
+  Object.keys(trovati).forEach(k => {
+    const t = trovati[k]; let d;
+    try { d = JSON.parse(t.f.getBlob().getDataAsString('UTF-8')); } catch (e) { return; }
+    giri.push({ agente: t.agente, data: t.data, sintesi: d.sintesi || '', obiettivo: d.obiettivo || null, prezzi: d.prezzi || null });
+    (d.avvisi || []).forEach(a => avvisi.push(Object.assign({}, a, { agente: t.agente, data: t.data, risposta: risp[a.id] || null })));
+  });
+  return { avvisi: avvisi.sort(desc), giri: giri.sort(desc) };
+}
 
 function doGet() { return ContentService.createTextOutput('Super Etna Food: servizio attivo.'); }
 
@@ -75,7 +102,8 @@ function errore(chiave, minuti) { const c = CacheService.getScriptCache(), k = '
 function azzera(chiave) { CacheService.getScriptCache().remove('tent-' + chiave); }
 // Consegne previste per formula: quante cassette e quanti kg ciascuna (le adozioni fatte a mano usano lo stesso schema).
 const PIANO_CONSEGNE = { bronzo: { n: 1, kg: 5 }, argento: { n: 2, kg: 10 }, oro: { n: 3, kg: 20 } };
-const FORMULA_PACCHETTO = { "Il tuo albero sull'Etna": 'bronzo', 'Spedito in Italia': 'argento', 'Il raccolto a casa tua': 'argento', 'Una stagione di limoni': 'argento', 'Dal fondo alle tue mani': 'oro' };
+// i nomi vecchi restano riconosciuti: "Il tuo albero sull'Etna" da solo era la formula bronzo
+const FORMULA_PACCHETTO = { 'Mezzo limone · bronzo': 'bronzo', 'Un limone · argento': 'argento', "Il tuo albero sull'Etna · oro": 'oro', 'Mezzo limone': 'bronzo', 'Un limone': 'argento', "Il tuo albero sull'Etna": 'bronzo', 'Spedito in Italia': 'argento', 'Il raccolto a casa tua': 'argento', 'Una stagione di limoni': 'argento', 'Dal fondo alle tue mani': 'oro' };
 function pianoDi(a, ad) { return PIANO_CONSEGNE[(ad && ad.pacchetto) || FORMULA_PACCHETTO[a.formula] || (a.targa && PIANO_CONSEGNE[a.targa] ? a.targa : 'bronzo')]; }
 function dataIt(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(iso || ''); }
 function elimina(nome, id) {
@@ -338,9 +366,18 @@ function esegui(p) {
       try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Cambio albero · da n. ' + pad(vecchio.numero) + ' a n. ' + nn, (nuovo.adottante || 'Un adottante') + ' (' + (nuovo.utente || '—') + ') è passato dall\'albero n. ' + pad(vecchio.numero) + ' al n. ' + nn + '.'); } catch (e) {}
       return vista(trova(nn));
     }
-    case 'versione': return 'conferimenti-2026-11-21';
+    case 'versione': return 'team-2026-12-22-formule';
 
     // ----- cassette consegnate agli adottanti: registro conferimenti (letto anche dal gestionale di campo) -----
+    case 'mTeam': return leggiTeam();
+    case 'mTeamRisposta': {
+      const id = String(p.id || '').slice(0, 60); if (!/^[a-z]+-\d{4}-\d{2}-\d{2}-\d+$/.test(id)) throw new Error('Avviso non valido.');
+      const r = risposteTeam(), s = String(p.stato || '').slice(0, 20), nota = String(p.nota || '').slice(0, 500);
+      if (s || nota) r.v[id] = { s: s || 'letto', n: nota, d: oggi() }; else delete r.v[id];
+      const testo = JSON.stringify(r.v, null, 1);
+      if (r.file) r.file.setContent(testo); else DriveApp.getFolderById(CARTELLA_TEAM).createFile('risposte-ant.json', testo, 'application/json');
+      return { id: id, risposta: r.v[id] || null };
+    }
     case 'mConferimento': {
       a = trova(n);
       if (!a || !(a.adottante || a.utente)) throw new Error("Quest'albero non risulta adottato.");
