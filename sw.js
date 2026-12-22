@@ -1,4 +1,4 @@
-const CACHE = 'limoneto-v211';
+const CACHE = 'limoneto-v212';
 const CORE = [
   './manifest.webmanifest',
   './icona-192.png',
